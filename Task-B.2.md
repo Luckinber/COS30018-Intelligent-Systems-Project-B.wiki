@@ -38,7 +38,7 @@ def load_data(company, start_date, end_date, save=True, refresh=True, data_dir='
 * `refresh` (bool) : Whether to redownload data even if it exists, default is True
 * `data_dir` (str) : Directory to store data, default is 'data'
 * `prediction_days` (int) : How far ahead the final prediction should be, default is 60 (e.g in 60 days)
-* `predict_window` (int) : The historical sequence length used to predict, default is 60
+* `prediction_window` (int) : The historical sequence length used to predict, default is 60
 * `split_by_date` (bool) : Whether we split the dataset into training/testing by date, setting it to False will split datasets base on test_size
 * `test_size` (float) : Ratio for test data, default is 0.2 (20% testing data)
 * `feature_columns` (list) : The list of features to use to feed into the model, default is everything grabbed from yahoo
