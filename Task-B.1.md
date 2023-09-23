@@ -22,7 +22,7 @@ pip install -r requirements.txt
 
 ### My Setup Running
 
-<img width="775" alt="image" src="https://github.com/Luckinber/COS30018-Intelligent-Systems-Project-B/assets/31784679/c3146f2b-a737-419d-9169-b6fabced5c54">
+![image](https://github.com/Luckinber/COS30018-Intelligent-Systems-Project-B/assets/31784679/c3146f2b-a737-419d-9169-b6fabced5c54)
 
 ### My Requirements File
 
@@ -46,11 +46,11 @@ As I'm running the model in my cli I can do quick testing with this:
 python stock_prediction.py
 ```
 
-<img width="932" alt="image" src="https://github.com/Luckinber/COS30018-Intelligent-Systems-Project-B/assets/31784679/4bc911ad-eeec-449b-9031-63b3e9039378">
+![image](://github.com/Luckinber/COS30018-Intelligent-Systems-Project-B/assets/31784679/4bc911ad-eeec-449b-9031-63b3e9039378)
 
 But the model also spits out a graph displaying the predictions after it runs and WSL2 doesn't have any graphics drivers to display that graph. To solve this I use the VS Code Jupyter extension that allows me to run the model in an "interactive window":
 
-<img width="413" alt="image" src="https://github.com/Luckinber/COS30018-Intelligent-Systems-Project-B/assets/31784679/89e172cf-5aac-46ab-834f-07fbe156bebd">
+![image](https://github.com/Luckinber/COS30018-Intelligent-Systems-Project-B/assets/31784679/89e172cf-5aac-46ab-834f-07fbe156bebd)
 
 ## Summary of Codebase
 
