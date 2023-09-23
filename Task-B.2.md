@@ -1,3 +1,5 @@
+# Task B.2
+
 ## Refactoring
 
 The original version of the predicter was a monolithic script that made updating and changing the code very hard, for this reason I separated out the script into 3 main functions and a runtime script (at the end). Now that this refactoring has been done, I can adjust code easier and make improvements to different parts of the code.
@@ -6,30 +8,30 @@ The original version of the predicter was a monolithic script that made updating
 
 ```python
 if __name__ == '__main__':
-	# Default params that must be set
-	COMPANY = 'TSLA'
-	START_DATE = '2015-01-01'
-	END_DATE = '2022-12-31'
-	PRICE_VALUE = 'Close'
-	# Generate the dataset based on the company and the dates
-	dataset = load_data(COMPANY, START_DATE, END_DATE)
-	# Generate the model based on the training data
-	model = build_model(dataset['column_x_train'][PRICE_VALUE], dataset['column_y_train'][PRICE_VALUE])
-	# Run the predictions based on the model and testing data
-	predict(model, dataset['column_model_inputs'][PRICE_VALUE], dataset['column_scaler'][PRICE_VALUE], dataset['column_actual_prices'][PRICE_VALUE])
+    # Default params that must be set
+    COMPANY = 'TSLA'
+    START_DATE = '2015-01-01'
+    END_DATE = '2022-12-31'
+    PRICE_VALUE = 'Close'
+    # Generate the dataset based on the company and the dates
+    dataset = load_data(COMPANY, START_DATE, END_DATE)
+    # Generate the model based on the training data
+    model = build_model(dataset['column_x_train'][PRICE_VALUE], dataset['column_y_train'][PRICE_VALUE])
+    # Run the predictions based on the model and testing data
+    predict(model, dataset['column_model_inputs'][PRICE_VALUE], dataset['column_scaler'][PRICE_VALUE], dataset['column_actual_prices'][PRICE_VALUE])
 ```
 
 ## `load_data` Function
 
-The load function uses the `yfinance` library to download stock data for a provided company over a provided period and then prepares that data to be used as training and testing data for a machine learning model 
+The load function uses the `yfinance` library to download stock data for a provided company over a provided period and then prepares that data to be used as training and testing data for a machine learning model
 
 ```python
 def load_data(company, start_date, end_date, save=True, refresh=True, data_dir='data', prediction_days=60, predict_window=60,
-				split_by_date=False, test_start_date='2020-01-01', test_size=0.2,
-				feature_columns=['Open', 'High', 'Low', 'Close', 'Adj Close', 'Volume']):
+                split_by_date=False, test_start_date='2020-01-01', test_size=0.2,
+                feature_columns=['Open', 'High', 'Low', 'Close', 'Adj Close', 'Volume']):
 ```
 
-### Parameters
+### Load Parameters
 
 * `company` (str) : The company you want to train on, examples include AAPL, TESL, etc.
 * `start_date` (str) : The start date for the data
@@ -50,35 +52,35 @@ One of the main improvements added is the ability to choose if you wish to save 
 ```python
 # Creates data directory if it doesn't exist
 if not os.path.isdir(data_dir):
-	os.mkdir(data_dir)
-		
+    os.mkdir(data_dir)
+
 # Shorthand for provided data path and generated filename
 df_file_path = os.path.join(data_dir, f'{company}_{start_date}-{end_date}.csv')
 
 # Checks if data file with same data exists
 if os.path.exists(df_file_path) and not refresh:
-	# If file exists and data shouldn't be updated, import as pandas data frame object
-	# 'index_col=0' makes the date the index rather than making a new coloumn
-	df = pd.read_csv(df_file_path, index_col=0)
+    # If file exists and data shouldn't be updated, import as pandas data frame object
+    # 'index_col=0' makes the date the index rather than making a new coloumn
+    df = pd.read_csv(df_file_path, index_col=0)
 else:
-	# If file doesn't exist, download data from yahoo
-	df = yf.download(company, start=start_date, end=end_date, progress=False)
-	# Save data to data file for loading next run if saving is on
-	if save:
-		df.to_csv(df_file_path)
+    # If file doesn't exist, download data from yahoo
+    df = yf.download(company, start=start_date, end=end_date, progress=False)
+    # Save data to data file for loading next run if saving is on
+    if save:
+        df.to_csv(df_file_path)
 ```
 
-### Returns
+### Load Returns
 
 The next big improvement made is the aggregation of the dataframe and processed data into a dictionary called dataset, this is what is returned. This dataset has the following structure:
 
 * `dataset`
-    * `df` : This is the original dataframe that contains the stock data
-    * `column_scaler` : This is the scaler used to process data so it can be used to revert the scaling
-    * `column_x_train` : This is the preprocessed x training data
-    * `column_y_train` : This is the preprocessed y training data
-    * `column_actual_prices` : This represents the real data that is compared to in the final prediction
-    * `column_model_inputs` : This is the inputs used to test the model
+  * `df` : This is the original dataframe that contains the stock data
+  * `column_scaler` : This is the scaler used to process data so it can be used to revert the scaling
+  * `column_x_train` : This is the preprocessed x training data
+  * `column_y_train` : This is the preprocessed y training data
+  * `column_actual_prices` : This represents the real data that is compared to in the final prediction
+  * `column_model_inputs` : This is the inputs used to test the model
 
 All these elements of the dataset are further separated into feature_columns that allow the prediction to be based on things like the 'Open' price and the 'Close' price, the options are: `['Open', 'High', 'Low', 'Close', 'Adj Close', 'Volume']`
 
@@ -86,12 +88,12 @@ All these elements of the dataset are further separated into feature_columns tha
 
 This function is rather simple and is almost directly what was provided in the original code but was separated out into a function so techniques can changed down the line.
 
-### Parameters
+### Build Parameters
 
 * `x_train` (list) : The x training data
 * `y_train` (list) : The y training data
 
-### Returns
+### Build Returns
 
 This function return the model used to predict future prices
 
@@ -99,7 +101,7 @@ This function return the model used to predict future prices
 
 The `predict` function is where everything done up to this point is actually used to predict future prices. Much like the `build_model` function, this is mostly the original code provided for now but most of the processing has been moved to the `load_data` function
 
-### Parameters
+### Predict Parameters
 
 * `model` : The model previously generated to actually be tested
 * `model_inputs` : The test data to be used for prediction
@@ -107,7 +109,7 @@ The `predict` function is where everything done up to this point is actually use
 * `actual_prices` (list) : The prices downloaded from yahoo to compare against
 * `prediction_days` (int) : How far ahead the final prediction should be, default is 1 (e.g in 60 days)
 
-### Results
+### Predict Returns
 
 This function doesn't return anything as of yet but it produces a graph much like this:
 
@@ -115,6 +117,6 @@ This function doesn't return anything as of yet but it produces a graph much lik
 
 And it spits out a prediction for the requested time (default 60 days ahead):
 
-```
+```none
 Prediction: [[128.59573]]
 ```

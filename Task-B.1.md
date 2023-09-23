@@ -1,3 +1,5 @@
+# Task B.1
+
 ## Setup and Preparing Environment
 
 In my setup I ensured [Python](https://pip.pypa.io/en/stable/installation/) and [Pip](https://pip.pypa.io/en/stable/installation/) were installed then I create a python virtual environment to install my dependencies in:
@@ -51,7 +53,9 @@ But the model also spits out a graph displaying the predictions after it runs an
 <img width="413" alt="image" src="https://github.com/Luckinber/COS30018-Intelligent-Systems-Project-B/assets/31784679/89e172cf-5aac-46ab-834f-07fbe156bebd">
 
 ## Summary of Codebase
+
 The current codebase does the following:
+
 1. Imports libraries
 2. Downloads data based on chosen company
 3. Prepares the data
