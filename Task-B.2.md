@@ -113,7 +113,7 @@ The `predict` function is where everything done up to this point is actually use
 
 This function doesn't return anything as of yet but it produces a graph much like this:
 
-![image](https://github.com/Luckinber/COS30018-Intelligent-Systems-Project-B/assets/31784679/2ac5fe68-89a7-4114-b127-267176ff102c)
+![image](Assets/B.2-graph.png)
 
 And it spits out a prediction for the requested time (default 60 days ahead):
 
