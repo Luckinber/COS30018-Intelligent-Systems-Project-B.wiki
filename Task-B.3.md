@@ -108,7 +108,7 @@ def candlestick(test_df, predicted_df, days=1, feature_columns=['Open', 'High', 
 
 The `candlestick` function takes the test data, predicted data, days and feature columns and returns a plotly figure of the candlestick graph of the test data and the predicted data. This is done by resampling the data based on the desired days and then creating a candlestick graph of the test data and scatter graphs of the predicted data. These are then added to a plotly figure and returned.
 
-![image](Assets/B.3-candlestick.png)
+![image](Assets/B.3/Candlestick.png)
 
 ### `boxplot` Function
 
@@ -182,7 +182,7 @@ def boxplot(test_df, predicted_df, days=1, feature_columns=['Open', 'High', 'Low
 
 The `boxplot` function takes the test data, predicted data, days and feature columns and returns a plotly figure of the boxplot graph of the test data and the predicted data. This is done by resampling the data based on the desired days and then creating a boxplot graph of the test data and scatter graphs of the predicted data. These are then added to a plotly figure and returned. The boxplot graph is created by creating a box for each day and adding it to the figure.
 
-![image](Assets/B.3-boxplot.png)
+![image](Assets/B.3/Boxplot.png)
 
 ## `predict` Function
 

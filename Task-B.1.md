@@ -22,7 +22,7 @@ pip install -r requirements.txt
 
 ### My Setup Running
 
-![image](Assets/B.1-setup.png)
+![image](Assets/B.1/Setup.png)
 
 ### My Requirements File
 
@@ -46,11 +46,11 @@ As I'm running the model in my cli I can do quick testing with this:
 python stock_prediction.py
 ```
 
-![image](Assets/B.1-running.png)
+![image](Assets/B.1/Running.png)
 
 But the model also spits out a graph displaying the predictions after it runs and WSL2 doesn't have any graphics drivers to display that graph. To solve this I use the VS Code Jupyter extension that allows me to run the model in an "interactive window":
 
-![image](Assets/B.1-predictions.png)
+![image](Assets/B.1/Predictions.png)
 
 ## Summary of Codebase
 

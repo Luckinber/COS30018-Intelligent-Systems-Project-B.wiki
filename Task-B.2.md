@@ -113,7 +113,7 @@ The `predict` function is where everything done up to this point is actually use
 
 This function doesn't return anything as of yet but it produces a graph much like this:
 
-![image](Assets/B.2-graph.png)
+![image](Assets/B.2/Graph.png)
 
 And it spits out a prediction for the requested time (default 60 days ahead):
 

@@ -143,21 +143,21 @@ def error(test_df, predicted_df, feature_columns=['Open', 'High', 'Low', 'Close'
 
 ### LSTM
 
-![image](Assets/B.4-lstm-graph.png)
+![image](Assets/B.4/LSTM-Graph.png)
 
-![image](Assets/B.4-lstm-prediction.png)
+![image](Assets/B.4/LSTM-Prediction.png)
 
 ### GRU
 
-![image](Assets/B.4-gru-graph.png)
+![image](Assets/B.4/GRU-Graph.png)
 
-![image](Assets/B.4-gru-prediction.png)
+![image](Assets/B.4/GRU-Prediction.png)
 
 ### RNN
 
-![image](Assets/B.4-rnn-graph.png)
+![image](Assets/B.4/RNN-Graph.png)
 
-![image](Assets/B.4-rnn-prediction.png)
+![image](Assets/B.4/RNN-Prediction.png)
 
 ### Results
 
