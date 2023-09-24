@@ -2,7 +2,7 @@
 
 ## `create_model` Function Changes
 
-The `create_model` function was seperated into teo functions, `create_model`; where the model's arcitecture is made and `train_model`; where the model is trained. This was done to allow for the model creation to be streamlined and to allow for running multiple models in the future. The `create_model` function now only creates the model and returns it. The `train_model` function takes the model and trains it with the given parameters. The `train_model` function also returns the trained model.
+The `create_model` function was seperated into two functions, `create_model`; where the model's arcitecture is made and `train_model`; where the model is trained. This was done to allow for the model creation to be streamlined and to allow for running multiple models in the future. The `create_model` function now only creates the model and returns it. The `train_model` function takes the model and trains it with the given parameters. The `train_model` function also returns the trained model.
 
 ### New `create_model` Function
 
