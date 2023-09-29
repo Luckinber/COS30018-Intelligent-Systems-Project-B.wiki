@@ -210,3 +210,5 @@ The `predict` function now takes the model, scaler, x_test data and dates and re
 ## Multivariate, Multistep Predictions
 
 With all these changes the stock prediction program can now predict multiple days ahead and on multiple features at once. This is a major improvement over the previous version of the program and I am now confident that this program is actually useful. That's not to say that there isn't room for improvement, but I am very happy with it as it is.
+
+![Image](Assets/B.5/Multiday-Prediction.png)
