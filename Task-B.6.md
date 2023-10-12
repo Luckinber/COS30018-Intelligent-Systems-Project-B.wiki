@@ -157,3 +157,7 @@ The results using just an LSTM model were on average about 5% off the actual pri
 Adding the ARIMA model and averging the predictions improved the results to be on average about 3% off the actual price. This result can be because the ARIMA model is much better at predicting the next day's price, but it is not as good at predicting the price further into the future. By averaging the two predictions we get a more accurate prediction.
 
 ![Image](Assets/B.6/With-ARIMA.png)
+
+## Conclusion
+
+In this task we added the ARIMA model to our program and averaged the predictions of the ARIMA and LSTM models to get a more accurate prediction. This was done by creating two new functions to create and train the ARIMA model, and then changing the `predict` function to leverage both models. The main runtime was also changed to now create and train both models, and then average the predictions. The results were improved by about 2% on average, this leaves the predictions pretty close to industry standard prediction algorithms.
